@@ -1,27 +1,40 @@
-"""Generate deterministic synthetic OHLCV bars. No real-market claims."""
+"""Generate deterministic, internally consistent synthetic OHLCV sample bars.
+
+Uses a fully specified 32-bit LCG, not an exchange or external market feed.
+"""
 import csv
-import random
 from datetime import date, timedelta
 from pathlib import Path
 
-rng = random.Random(42)
-price = 100.0
-day = date(2025, 1, 1)
+state = 42
+
+
+def uniform():
+    global state
+    state = (state * 1664525 + 1013904223) % 4294967296
+    return state / 4294967296
+
+
+close = 100.0
 rows = []
 for i in range(180):
-    price *= 1 + 0.00035 + rng.gauss(0, 0.011)
+    opening = close
+    close *= 1 + 0.00035 + (uniform() - 0.5) * 0.025
+    high = max(opening, close) * 1.004
+    low = min(opening, close) * 0.996
     rows.append({
-        "date": (day + timedelta(days=i)).isoformat(),
-        "open": f"{price * (1 + rng.gauss(0, .002)):.4f}",
-        "high": f"{price * 1.008:.4f}",
-        "low": f"{price * .992:.4f}",
-        "close": f"{price:.4f}",
-        "volume": str(rng.randrange(50000, 200001)),
+        "date": (date(2025, 1, 1) + timedelta(days=i)).isoformat(),
+        "open": f"{opening:.4f}",
+        "high": f"{high:.4f}",
+        "low": f"{low:.4f}",
+        "close": f"{close:.4f}",
+        "volume": str(50000 + int(uniform() * 150001)),
     })
+
 path = Path(__file__).resolve().parents[1] / "data" / "synthetic_prices.csv"
 path.parent.mkdir(exist_ok=True)
 with path.open("w", newline="", encoding="utf-8") as f:
-    writer = csv.DictWriter(f, fieldnames=["date", "open", "high", "low", "close", "volume"])
+    writer = csv.DictWriter(f, fieldnames=["date", "open", "high", "low", "close", "volume"], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
 print(f"Wrote {len(rows)} synthetic bars to {path}")

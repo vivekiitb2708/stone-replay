@@ -1,0 +1,1362 @@
+{
+  "configuration": {
+    "window": 5,
+    "fee_bps": 5,
+    "execution": "next-bar",
+    "annualization": 252
+  },
+  "metrics": {
+    "strategy": {
+      "total_return": 0.043816,
+      "max_drawdown": 0.062495,
+      "annualized_volatility": 0.085763,
+      "sharpe_zero_rf": 0.746648
+    },
+    "buy_hold": {
+      "total_return": 0.199906,
+      "max_drawdown": 0.0423,
+      "annualized_volatility": 0.111242,
+      "sharpe_zero_rf": 2.362838
+    }
+  },
+  "trades": [
+    {
+      "date": "2025-01-06",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-10",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-11",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-16",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-19",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-24",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-25",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-28",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-01-30",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-02",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-05",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-06",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-11",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-14",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-19",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-20",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-22",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-23",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-02-26",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-02",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-05",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-12",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-14",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-19",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-20",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-24",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-26",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-03-31",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-04-07",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-04-10",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-04-16",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-04-27",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-04-30",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-11",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-13",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-14",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-16",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-18",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-21",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-22",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-05-23",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-05",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-06",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-09",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-12",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-13",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-14",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-18",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-19",
+      "action": "BUY",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-22",
+      "action": "SELL",
+      "fee_bps": 5
+    },
+    {
+      "date": "2025-06-28",
+      "action": "BUY",
+      "fee_bps": 5
+    }
+  ],
+  "series": [
+    {
+      "date": "2025-01-01",
+      "strategy": 1,
+      "buy_hold": 1,
+      "position": 0
+    },
+    {
+      "date": "2025-01-02",
+      "strategy": 1,
+      "buy_hold": 1.00228133,
+      "position": 0
+    },
+    {
+      "date": "2025-01-03",
+      "strategy": 1,
+      "buy_hold": 0.99951718,
+      "position": 0
+    },
+    {
+      "date": "2025-01-04",
+      "strategy": 1,
+      "buy_hold": 0.99854953,
+      "position": 0
+    },
+    {
+      "date": "2025-01-05",
+      "strategy": 1,
+      "buy_hold": 1.00823108,
+      "position": 0
+    },
+    {
+      "date": "2025-01-06",
+      "strategy": 1.00867491,
+      "buy_hold": 1.01748614,
+      "position": 1
+    },
+    {
+      "date": "2025-01-07",
+      "strategy": 1.01260873,
+      "buy_hold": 1.02145431,
+      "position": 1
+    },
+    {
+      "date": "2025-01-08",
+      "strategy": 1.01540577,
+      "buy_hold": 1.02427579,
+      "position": 1
+    },
+    {
+      "date": "2025-01-09",
+      "strategy": 1.00662773,
+      "buy_hold": 1.01542107,
+      "position": 1
+    },
+    {
+      "date": "2025-01-10",
+      "strategy": 1.00612442,
+      "buy_hold": 1.0265541,
+      "position": 0
+    },
+    {
+      "date": "2025-01-11",
+      "strategy": 1.00724327,
+      "buy_hold": 1.02820977,
+      "position": 1
+    },
+    {
+      "date": "2025-01-12",
+      "strategy": 1.00885631,
+      "buy_hold": 1.02985639,
+      "position": 1
+    },
+    {
+      "date": "2025-01-13",
+      "strategy": 1.02038605,
+      "buy_hold": 1.04162614,
+      "position": 1
+    },
+    {
+      "date": "2025-01-14",
+      "strategy": 1.01194937,
+      "buy_hold": 1.03301383,
+      "position": 1
+    },
+    {
+      "date": "2025-01-15",
+      "strategy": 1.01146654,
+      "buy_hold": 1.03252095,
+      "position": 1
+    },
+    {
+      "date": "2025-01-16",
+      "strategy": 1.0109608,
+      "buy_hold": 1.02055607,
+      "position": 0
+    },
+    {
+      "date": "2025-01-17",
+      "strategy": 1.0109608,
+      "buy_hold": 1.02933132,
+      "position": 0
+    },
+    {
+      "date": "2025-01-18",
+      "strategy": 1.0109608,
+      "buy_hold": 1.03434762,
+      "position": 0
+    },
+    {
+      "date": "2025-01-19",
+      "strategy": 1.01297285,
+      "buy_hold": 1.03692468,
+      "position": 1
+    },
+    {
+      "date": "2025-01-20",
+      "strategy": 1.01868003,
+      "buy_hold": 1.0427668,
+      "position": 1
+    },
+    {
+      "date": "2025-01-21",
+      "strategy": 1.03152314,
+      "buy_hold": 1.05591359,
+      "position": 1
+    },
+    {
+      "date": "2025-01-22",
+      "strategy": 1.02151494,
+      "buy_hold": 1.04566875,
+      "position": 1
+    },
+    {
+      "date": "2025-01-23",
+      "strategy": 1.02052837,
+      "buy_hold": 1.04465885,
+      "position": 1
+    },
+    {
+      "date": "2025-01-24",
+      "strategy": 1.02001811,
+      "buy_hold": 1.05204399,
+      "position": 0
+    },
+    {
+      "date": "2025-01-25",
+      "strategy": 1.02762986,
+      "buy_hold": 1.06042494,
+      "position": 1
+    },
+    {
+      "date": "2025-01-26",
+      "strategy": 1.02068757,
+      "buy_hold": 1.0532611,
+      "position": 1
+    },
+    {
+      "date": "2025-01-27",
+      "strategy": 1.00877299,
+      "buy_hold": 1.04096628,
+      "position": 1
+    },
+    {
+      "date": "2025-01-28",
+      "strategy": 1.0082686,
+      "buy_hold": 1.03700917,
+      "position": 0
+    },
+    {
+      "date": "2025-01-29",
+      "strategy": 1.0082686,
+      "buy_hold": 1.04919133,
+      "position": 0
+    },
+    {
+      "date": "2025-01-30",
+      "strategy": 1.01747146,
+      "buy_hold": 1.05929736,
+      "position": 1
+    },
+    {
+      "date": "2025-01-31",
+      "strategy": 1.01367349,
+      "buy_hold": 1.05534326,
+      "position": 1
+    },
+    {
+      "date": "2025-02-01",
+      "strategy": 1.00463605,
+      "buy_hold": 1.0459343,
+      "position": 1
+    },
+    {
+      "date": "2025-02-02",
+      "strategy": 1.00413373,
+      "buy_hold": 1.0359188,
+      "position": 0
+    },
+    {
+      "date": "2025-02-03",
+      "strategy": 1.00413373,
+      "buy_hold": 1.04419917,
+      "position": 0
+    },
+    {
+      "date": "2025-02-04",
+      "strategy": 1.00413373,
+      "buy_hold": 1.05004833,
+      "position": 0
+    },
+    {
+      "date": "2025-02-05",
+      "strategy": 0.99441269,
+      "buy_hold": 1.04040299,
+      "position": 1
+    },
+    {
+      "date": "2025-02-06",
+      "strategy": 0.99391548,
+      "buy_hold": 1.03081499,
+      "position": 0
+    },
+    {
+      "date": "2025-02-07",
+      "strategy": 0.99391548,
+      "buy_hold": 1.03385877,
+      "position": 0
+    },
+    {
+      "date": "2025-02-08",
+      "strategy": 0.99391548,
+      "buy_hold": 1.03397947,
+      "position": 0
+    },
+    {
+      "date": "2025-02-09",
+      "strategy": 0.99391548,
+      "buy_hold": 1.02729241,
+      "position": 0
+    },
+    {
+      "date": "2025-02-10",
+      "strategy": 0.99391548,
+      "buy_hold": 1.03745779,
+      "position": 0
+    },
+    {
+      "date": "2025-02-11",
+      "strategy": 0.99866302,
+      "buy_hold": 1.04293478,
+      "position": 1
+    },
+    {
+      "date": "2025-02-12",
+      "strategy": 0.99655655,
+      "buy_hold": 1.04073493,
+      "position": 1
+    },
+    {
+      "date": "2025-02-13",
+      "strategy": 0.98759516,
+      "buy_hold": 1.03137627,
+      "position": 1
+    },
+    {
+      "date": "2025-02-14",
+      "strategy": 0.98710136,
+      "buy_hold": 1.03564822,
+      "position": 0
+    },
+    {
+      "date": "2025-02-15",
+      "strategy": 0.98710136,
+      "buy_hold": 1.03409314,
+      "position": 0
+    },
+    {
+      "date": "2025-02-16",
+      "strategy": 0.98710136,
+      "buy_hold": 1.03265272,
+      "position": 0
+    },
+    {
+      "date": "2025-02-17",
+      "strategy": 0.98710136,
+      "buy_hold": 1.02210009,
+      "position": 0
+    },
+    {
+      "date": "2025-02-18",
+      "strategy": 0.98710136,
+      "buy_hold": 1.03469063,
+      "position": 0
+    },
+    {
+      "date": "2025-02-19",
+      "strategy": 0.97878034,
+      "buy_hold": 1.02648168,
+      "position": 1
+    },
+    {
+      "date": "2025-02-20",
+      "strategy": 0.97829095,
+      "buy_hold": 1.02127728,
+      "position": 0
+    },
+    {
+      "date": "2025-02-21",
+      "strategy": 0.97829095,
+      "buy_hold": 1.03033921,
+      "position": 0
+    },
+    {
+      "date": "2025-02-22",
+      "strategy": 0.97075219,
+      "buy_hold": 1.02291082,
+      "position": 1
+    },
+    {
+      "date": "2025-02-23",
+      "strategy": 0.97026681,
+      "buy_hold": 1.0240364,
+      "position": 0
+    },
+    {
+      "date": "2025-02-24",
+      "strategy": 0.97026681,
+      "buy_hold": 1.02193412,
+      "position": 0
+    },
+    {
+      "date": "2025-02-25",
+      "strategy": 0.97026681,
+      "buy_hold": 1.02607229,
+      "position": 0
+    },
+    {
+      "date": "2025-02-26",
+      "strategy": 0.96950027,
+      "buy_hold": 1.02577455,
+      "position": 1
+    },
+    {
+      "date": "2025-02-27",
+      "strategy": 0.97210517,
+      "buy_hold": 1.02853065,
+      "position": 1
+    },
+    {
+      "date": "2025-02-28",
+      "strategy": 0.97372895,
+      "buy_hold": 1.03024868,
+      "position": 1
+    },
+    {
+      "date": "2025-03-01",
+      "strategy": 0.96754185,
+      "buy_hold": 1.02370245,
+      "position": 1
+    },
+    {
+      "date": "2025-03-02",
+      "strategy": 0.96705808,
+      "buy_hold": 1.02197033,
+      "position": 0
+    },
+    {
+      "date": "2025-03-03",
+      "strategy": 0.96705808,
+      "buy_hold": 1.01556894,
+      "position": 0
+    },
+    {
+      "date": "2025-03-04",
+      "strategy": 0.96705808,
+      "buy_hold": 1.02734774,
+      "position": 0
+    },
+    {
+      "date": "2025-03-05",
+      "strategy": 0.97717865,
+      "buy_hold": 1.03861857,
+      "position": 1
+    },
+    {
+      "date": "2025-03-06",
+      "strategy": 0.97154111,
+      "buy_hold": 1.03262657,
+      "position": 1
+    },
+    {
+      "date": "2025-03-07",
+      "strategy": 0.9719348,
+      "buy_hold": 1.03304502,
+      "position": 1
+    },
+    {
+      "date": "2025-03-08",
+      "strategy": 0.98393575,
+      "buy_hold": 1.04580052,
+      "position": 1
+    },
+    {
+      "date": "2025-03-09",
+      "strategy": 0.99205562,
+      "buy_hold": 1.05443093,
+      "position": 1
+    },
+    {
+      "date": "2025-03-10",
+      "strategy": 0.99399095,
+      "buy_hold": 1.05648795,
+      "position": 1
+    },
+    {
+      "date": "2025-03-11",
+      "strategy": 0.98314931,
+      "buy_hold": 1.04496464,
+      "position": 1
+    },
+    {
+      "date": "2025-03-12",
+      "strategy": 0.98265774,
+      "buy_hold": 1.0442726,
+      "position": 0
+    },
+    {
+      "date": "2025-03-13",
+      "strategy": 0.98265774,
+      "buy_hold": 1.05696875,
+      "position": 0
+    },
+    {
+      "date": "2025-03-14",
+      "strategy": 0.98436854,
+      "buy_hold": 1.0593386,
+      "position": 1
+    },
+    {
+      "date": "2025-03-15",
+      "strategy": 0.98828301,
+      "buy_hold": 1.0635512,
+      "position": 1
+    },
+    {
+      "date": "2025-03-16",
+      "strategy": 0.98783343,
+      "buy_hold": 1.06306738,
+      "position": 1
+    },
+    {
+      "date": "2025-03-17",
+      "strategy": 0.99363971,
+      "buy_hold": 1.06931587,
+      "position": 1
+    },
+    {
+      "date": "2025-03-18",
+      "strategy": 0.98241784,
+      "buy_hold": 1.05723933,
+      "position": 1
+    },
+    {
+      "date": "2025-03-19",
+      "strategy": 0.98192663,
+      "buy_hold": 1.06372622,
+      "position": 0
+    },
+    {
+      "date": "2025-03-20",
+      "strategy": 0.98763418,
+      "buy_hold": 1.07044447,
+      "position": 1
+    },
+    {
+      "date": "2025-03-21",
+      "strategy": 1.00023817,
+      "buy_hold": 1.08410526,
+      "position": 1
+    },
+    {
+      "date": "2025-03-22",
+      "strategy": 1.00361445,
+      "buy_hold": 1.08776463,
+      "position": 1
+    },
+    {
+      "date": "2025-03-23",
+      "strategy": 0.99278956,
+      "buy_hold": 1.0760321,
+      "position": 1
+    },
+    {
+      "date": "2025-03-24",
+      "strategy": 0.99229316,
+      "buy_hold": 1.07952551,
+      "position": 0
+    },
+    {
+      "date": "2025-03-25",
+      "strategy": 0.99229316,
+      "buy_hold": 1.08657569,
+      "position": 0
+    },
+    {
+      "date": "2025-03-26",
+      "strategy": 1.00306621,
+      "buy_hold": 1.0989218,
+      "position": 1
+    },
+    {
+      "date": "2025-03-27",
+      "strategy": 0.99972236,
+      "buy_hold": 1.0952584,
+      "position": 1
+    },
+    {
+      "date": "2025-03-28",
+      "strategy": 1.00184234,
+      "buy_hold": 1.09758097,
+      "position": 1
+    },
+    {
+      "date": "2025-03-29",
+      "strategy": 0.99987661,
+      "buy_hold": 1.09542739,
+      "position": 1
+    },
+    {
+      "date": "2025-03-30",
+      "strategy": 0.98946678,
+      "buy_hold": 1.08402278,
+      "position": 1
+    },
+    {
+      "date": "2025-03-31",
+      "strategy": 0.98897205,
+      "buy_hold": 1.07377693,
+      "position": 0
+    },
+    {
+      "date": "2025-04-01",
+      "strategy": 0.98897205,
+      "buy_hold": 1.06831201,
+      "position": 0
+    },
+    {
+      "date": "2025-04-02",
+      "strategy": 0.98897205,
+      "buy_hold": 1.06681929,
+      "position": 0
+    },
+    {
+      "date": "2025-04-03",
+      "strategy": 0.98897205,
+      "buy_hold": 1.07168974,
+      "position": 0
+    },
+    {
+      "date": "2025-04-04",
+      "strategy": 0.98897205,
+      "buy_hold": 1.06835023,
+      "position": 0
+    },
+    {
+      "date": "2025-04-05",
+      "strategy": 0.98897205,
+      "buy_hold": 1.06284307,
+      "position": 0
+    },
+    {
+      "date": "2025-04-06",
+      "strategy": 0.98897205,
+      "buy_hold": 1.07336855,
+      "position": 0
+    },
+    {
+      "date": "2025-04-07",
+      "strategy": 0.99266269,
+      "buy_hold": 1.07791309,
+      "position": 1
+    },
+    {
+      "date": "2025-04-08",
+      "strategy": 0.99523231,
+      "buy_hold": 1.08070339,
+      "position": 1
+    },
+    {
+      "date": "2025-04-09",
+      "strategy": 0.98680185,
+      "buy_hold": 1.07154892,
+      "position": 1
+    },
+    {
+      "date": "2025-04-10",
+      "strategy": 0.98630845,
+      "buy_hold": 1.06129603,
+      "position": 0
+    },
+    {
+      "date": "2025-04-11",
+      "strategy": 0.98630845,
+      "buy_hold": 1.0601101,
+      "position": 0
+    },
+    {
+      "date": "2025-04-12",
+      "strategy": 0.98630845,
+      "buy_hold": 1.06430058,
+      "position": 0
+    },
+    {
+      "date": "2025-04-13",
+      "strategy": 0.98630845,
+      "buy_hold": 1.05912937,
+      "position": 0
+    },
+    {
+      "date": "2025-04-14",
+      "strategy": 0.98630845,
+      "buy_hold": 1.05754814,
+      "position": 0
+    },
+    {
+      "date": "2025-04-15",
+      "strategy": 0.98630845,
+      "buy_hold": 1.06401491,
+      "position": 0
+    },
+    {
+      "date": "2025-04-16",
+      "strategy": 0.99241069,
+      "buy_hold": 1.07113349,
+      "position": 1
+    },
+    {
+      "date": "2025-04-17",
+      "strategy": 0.987134,
+      "buy_hold": 1.06543822,
+      "position": 1
+    },
+    {
+      "date": "2025-04-18",
+      "strategy": 0.99884487,
+      "buy_hold": 1.07807805,
+      "position": 1
+    },
+    {
+      "date": "2025-04-19",
+      "strategy": 1.00870768,
+      "buy_hold": 1.08872323,
+      "position": 1
+    },
+    {
+      "date": "2025-04-20",
+      "strategy": 1.01128638,
+      "buy_hold": 1.09150649,
+      "position": 1
+    },
+    {
+      "date": "2025-04-21",
+      "strategy": 1.01663763,
+      "buy_hold": 1.09728223,
+      "position": 1
+    },
+    {
+      "date": "2025-04-22",
+      "strategy": 1.01540187,
+      "buy_hold": 1.09594843,
+      "position": 1
+    },
+    {
+      "date": "2025-04-23",
+      "strategy": 1.02408577,
+      "buy_hold": 1.10532118,
+      "position": 1
+    },
+    {
+      "date": "2025-04-24",
+      "strategy": 1.02153968,
+      "buy_hold": 1.10257313,
+      "position": 1
+    },
+    {
+      "date": "2025-04-25",
+      "strategy": 1.02625441,
+      "buy_hold": 1.10766185,
+      "position": 1
+    },
+    {
+      "date": "2025-04-26",
+      "strategy": 1.01682961,
+      "buy_hold": 1.09748944,
+      "position": 1
+    },
+    {
+      "date": "2025-04-27",
+      "strategy": 1.0163212,
+      "buy_hold": 1.09983715,
+      "position": 0
+    },
+    {
+      "date": "2025-04-28",
+      "strategy": 1.0163212,
+      "buy_hold": 1.09045736,
+      "position": 0
+    },
+    {
+      "date": "2025-04-29",
+      "strategy": 1.0163212,
+      "buy_hold": 1.09946598,
+      "position": 0
+    },
+    {
+      "date": "2025-04-30",
+      "strategy": 1.02295132,
+      "buy_hold": 1.10719211,
+      "position": 1
+    },
+    {
+      "date": "2025-05-01",
+      "strategy": 1.01624797,
+      "buy_hold": 1.09993673,
+      "position": 1
+    },
+    {
+      "date": "2025-05-02",
+      "strategy": 1.02598935,
+      "buy_hold": 1.11048032,
+      "position": 1
+    },
+    {
+      "date": "2025-05-03",
+      "strategy": 1.0355179,
+      "buy_hold": 1.12079356,
+      "position": 1
+    },
+    {
+      "date": "2025-05-04",
+      "strategy": 1.04053264,
+      "buy_hold": 1.12622126,
+      "position": 1
+    },
+    {
+      "date": "2025-05-05",
+      "strategy": 1.04406228,
+      "buy_hold": 1.13004157,
+      "position": 1
+    },
+    {
+      "date": "2025-05-06",
+      "strategy": 1.05462799,
+      "buy_hold": 1.14147737,
+      "position": 1
+    },
+    {
+      "date": "2025-05-07",
+      "strategy": 1.06176999,
+      "buy_hold": 1.14920752,
+      "position": 1
+    },
+    {
+      "date": "2025-05-08",
+      "strategy": 1.06966662,
+      "buy_hold": 1.15775444,
+      "position": 1
+    },
+    {
+      "date": "2025-05-09",
+      "strategy": 1.07003185,
+      "buy_hold": 1.15814975,
+      "position": 1
+    },
+    {
+      "date": "2025-05-10",
+      "strategy": 1.0634679,
+      "buy_hold": 1.15104526,
+      "position": 1
+    },
+    {
+      "date": "2025-05-11",
+      "strategy": 1.06293617,
+      "buy_hold": 1.14925178,
+      "position": 0
+    },
+    {
+      "date": "2025-05-12",
+      "strategy": 1.06293617,
+      "buy_hold": 1.15808839,
+      "position": 0
+    },
+    {
+      "date": "2025-05-13",
+      "strategy": 1.05552085,
+      "buy_hold": 1.15058456,
+      "position": 1
+    },
+    {
+      "date": "2025-05-14",
+      "strategy": 1.05499309,
+      "buy_hold": 1.13923427,
+      "position": 0
+    },
+    {
+      "date": "2025-05-15",
+      "strategy": 1.05499309,
+      "buy_hold": 1.15331149,
+      "position": 0
+    },
+    {
+      "date": "2025-05-16",
+      "strategy": 1.05309253,
+      "buy_hold": 1.15180972,
+      "position": 1
+    },
+    {
+      "date": "2025-05-17",
+      "strategy": 1.0430691,
+      "buy_hold": 1.14084669,
+      "position": 1
+    },
+    {
+      "date": "2025-05-18",
+      "strategy": 1.04254756,
+      "buy_hold": 1.13434974,
+      "position": 0
+    },
+    {
+      "date": "2025-05-19",
+      "strategy": 1.04254756,
+      "buy_hold": 1.13737541,
+      "position": 0
+    },
+    {
+      "date": "2025-05-20",
+      "strategy": 1.04254756,
+      "buy_hold": 1.14404436,
+      "position": 0
+    },
+    {
+      "date": "2025-05-21",
+      "strategy": 1.03540232,
+      "buy_hold": 1.13677188,
+      "position": 1
+    },
+    {
+      "date": "2025-05-22",
+      "strategy": 1.03488462,
+      "buy_hold": 1.14464889,
+      "position": 0
+    },
+    {
+      "date": "2025-05-23",
+      "strategy": 1.0441149,
+      "buy_hold": 1.1554359,
+      "position": 1
+    },
+    {
+      "date": "2025-05-24",
+      "strategy": 1.03944828,
+      "buy_hold": 1.15027174,
+      "position": 1
+    },
+    {
+      "date": "2025-05-25",
+      "strategy": 1.05075852,
+      "buy_hold": 1.16278784,
+      "position": 1
+    },
+    {
+      "date": "2025-05-26",
+      "strategy": 1.05013952,
+      "buy_hold": 1.16210284,
+      "position": 1
+    },
+    {
+      "date": "2025-05-27",
+      "strategy": 1.05797206,
+      "buy_hold": 1.17077047,
+      "position": 1
+    },
+    {
+      "date": "2025-05-28",
+      "strategy": 1.068756,
+      "buy_hold": 1.18270418,
+      "position": 1
+    },
+    {
+      "date": "2025-05-29",
+      "strategy": 1.07429523,
+      "buy_hold": 1.18883398,
+      "position": 1
+    },
+    {
+      "date": "2025-05-30",
+      "strategy": 1.08100429,
+      "buy_hold": 1.19625834,
+      "position": 1
+    },
+    {
+      "date": "2025-05-31",
+      "strategy": 1.07486697,
+      "buy_hold": 1.18946667,
+      "position": 1
+    },
+    {
+      "date": "2025-06-01",
+      "strategy": 1.08052072,
+      "buy_hold": 1.19572322,
+      "position": 1
+    },
+    {
+      "date": "2025-06-02",
+      "strategy": 1.08957491,
+      "buy_hold": 1.20574274,
+      "position": 1
+    },
+    {
+      "date": "2025-06-03",
+      "strategy": 1.08282949,
+      "buy_hold": 1.19827814,
+      "position": 1
+    },
+    {
+      "date": "2025-06-04",
+      "strategy": 1.07447339,
+      "buy_hold": 1.18903113,
+      "position": 1
+    },
+    {
+      "date": "2025-06-05",
+      "strategy": 1.07393615,
+      "buy_hold": 1.20376318,
+      "position": 0
+    },
+    {
+      "date": "2025-06-06",
+      "strategy": 1.07223674,
+      "buy_hold": 1.20245957,
+      "position": 1
+    },
+    {
+      "date": "2025-06-07",
+      "strategy": 1.07838169,
+      "buy_hold": 1.20935082,
+      "position": 1
+    },
+    {
+      "date": "2025-06-08",
+      "strategy": 1.06694837,
+      "buy_hold": 1.19652893,
+      "position": 1
+    },
+    {
+      "date": "2025-06-09",
+      "strategy": 1.0664149,
+      "buy_hold": 1.20176652,
+      "position": 0
+    },
+    {
+      "date": "2025-06-10",
+      "strategy": 1.0664149,
+      "buy_hold": 1.19420938,
+      "position": 0
+    },
+    {
+      "date": "2025-06-11",
+      "strategy": 1.0664149,
+      "buy_hold": 1.20592078,
+      "position": 0
+    },
+    {
+      "date": "2025-06-12",
+      "strategy": 1.06016322,
+      "buy_hold": 1.19945099,
+      "position": 1
+    },
+    {
+      "date": "2025-06-13",
+      "strategy": 1.05963313,
+      "buy_hold": 1.21337834,
+      "position": 0
+    },
+    {
+      "date": "2025-06-14",
+      "strategy": 1.06339314,
+      "buy_hold": 1.21829305,
+      "position": 1
+    },
+    {
+      "date": "2025-06-15",
+      "strategy": 1.05966435,
+      "buy_hold": 1.2140211,
+      "position": 1
+    },
+    {
+      "date": "2025-06-16",
+      "strategy": 1.06714916,
+      "buy_hold": 1.22259618,
+      "position": 1
+    },
+    {
+      "date": "2025-06-17",
+      "strategy": 1.05658175,
+      "buy_hold": 1.21048947,
+      "position": 1
+    },
+    {
+      "date": "2025-06-18",
+      "strategy": 1.05605346,
+      "buy_hold": 1.21722582,
+      "position": 0
+    },
+    {
+      "date": "2025-06-19",
+      "strategy": 1.05969741,
+      "buy_hold": 1.22203692,
+      "position": 1
+    },
+    {
+      "date": "2025-06-20",
+      "strategy": 1.05875189,
+      "buy_hold": 1.22094655,
+      "position": 1
+    },
+    {
+      "date": "2025-06-21",
+      "strategy": 1.04925133,
+      "buy_hold": 1.20999055,
+      "position": 1
+    },
+    {
+      "date": "2025-06-22",
+      "strategy": 1.0487267,
+      "buy_hold": 1.20668525,
+      "position": 0
+    },
+    {
+      "date": "2025-06-23",
+      "strategy": 1.0487267,
+      "buy_hold": 1.20024765,
+      "position": 0
+    },
+    {
+      "date": "2025-06-24",
+      "strategy": 1.0487267,
+      "buy_hold": 1.18687453,
+      "position": 0
+    },
+    {
+      "date": "2025-06-25",
+      "strategy": 1.0487267,
+      "buy_hold": 1.19509756,
+      "position": 0
+    },
+    {
+      "date": "2025-06-26",
+      "strategy": 1.0487267,
+      "buy_hold": 1.19467208,
+      "position": 0
+    },
+    {
+      "date": "2025-06-27",
+      "strategy": 1.0487267,
+      "buy_hold": 1.2049481,
+      "position": 0
+    },
+    {
+      "date": "2025-06-28",
+      "strategy": 1.04972313,
+      "buy_hold": 1.20669631,
+      "position": 1
+    },
+    {
+      "date": "2025-06-29",
+      "strategy": 1.04381583,
+      "buy_hold": 1.19990565,
+      "position": 1
+    }
+  ],
+  "disclaimer": "Synthetic benchmark. Not financial advice; not evidence of profitable live trading."
+}
