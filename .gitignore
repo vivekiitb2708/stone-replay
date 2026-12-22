@@ -1,8 +1,1 @@
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-*.py[cod]
-.venv/
-dist/
-*.egg-info/
-.env
+*.sqlite*

@@ -1,0 +1,104 @@
+[
+  [
+    {
+      "cost": 0,
+      "name": "Moving average",
+      "total": 0.37137929506093403,
+      "cagr": 0.020040065978286226,
+      "drawdown": 0.07525347704479768,
+      "trades": 42
+    },
+    {
+      "cost": 0,
+      "name": "Momentum",
+      "total": 0.5817046473959211,
+      "cagr": 0.02922540055062095,
+      "drawdown": 0.08184952199507378,
+      "trades": 30
+    },
+    {
+      "cost": 0,
+      "name": "Hold USD",
+      "total": 0.9617861874215554,
+      "cagr": 0.043245433779931064,
+      "drawdown": 0.0685598919054804,
+      "trades": 2
+    },
+    {
+      "cost": 0,
+      "name": "INR cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "cost": 10,
+      "name": "Moving average",
+      "total": 0.3149465311461679,
+      "cagr": 0.017350646900875066,
+      "drawdown": 0.0817073153622836,
+      "trades": 42
+    },
+    {
+      "cost": 10,
+      "name": "Momentum",
+      "total": 0.5349351708969414,
+      "cagr": 0.02728635753363262,
+      "drawdown": 0.08643110205723337,
+      "trades": 30
+    },
+    {
+      "cost": 10,
+      "name": "Hold USD",
+      "total": 0.9578645768329022,
+      "cagr": 0.04311428800433714,
+      "drawdown": 0.06855989190548017,
+      "trades": 2
+    },
+    {
+      "cost": 10,
+      "name": "INR cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "cost": 50,
+      "name": "Moving average",
+      "total": 0.11103305367699723,
+      "cagr": 0.006637023029410827,
+      "drawdown": 0.1071381390214714,
+      "trades": 42
+    },
+    {
+      "cost": 50,
+      "name": "Momentum",
+      "total": 0.3608736748974588,
+      "cagr": 0.019547353997051653,
+      "drawdown": 0.10457489114744223,
+      "trades": 30
+    },
+    {
+      "cost": 50,
+      "name": "Hold USD",
+      "total": 0.9422173702020276,
+      "cagr": 0.0425885544234581,
+      "drawdown": 0.06855989190547995,
+      "trades": 2
+    },
+    {
+      "cost": 50,
+      "name": "INR cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ]
+]
