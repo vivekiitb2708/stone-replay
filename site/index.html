@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StoneReplay | FX Lab</title><link rel="stylesheet" href="style.css">
-<header><div><strong><span>◈</span> StoneReplay</strong> <small>FX LAB</small></div><nav><a href="pilot.html">Pilot</a> <button id="method">Method</button><button id="history">History · 0</button><button id="login" hidden>Sign in</button></nav></header>
+<header><div><strong><span>◈</span> StoneReplay</strong> <small>FX LAB</small></div><nav><a href="pilot.html">Pilot</a> <button id="method">Method</button><button id="history">History · 0</button><a id="identity" target="_top" hidden></a><button id="login" hidden>Sign in</button></nav></header>
 <main><section><div><small>USD / INR &nbsp; · &nbsp; MONTHLY OBSERVATIONS</small><h1>Currency replay</h1></div><div><button id="export">Export CSV ↓</button> <button id="save">Save run ＋</button></div></section>
 <div class="grid"><aside><h3>Experiment</h3>
 <form id="settings"><div class="years"><label>From<select name="start"></select></label><label>Through<select name="end"></select></label></div>
@@ -12,5 +12,5 @@
 </article></div>
 <p id="status" role="status"></p>
 <div class="table"><table><thead><tr><th>Strategy</th><th>Total return</th><th>Annualized</th><th>Max drawdown</th><th>Trades</th></tr></thead><tbody></tbody></table></div>
-<footer>For research teams and educators · Monthly averages approximate execution. All returns are simulated. <button id="print">Print report ↗</button> <a href="https://github.com/vivekiitb2708/stone-replay/issues/new?title=FX%20Lab%20pilot%20feedback&body=Task%20attempted%3A%0AExpected%3A%0AObserved%3A%0AWould%20you%20use%20this%20again%3F%0A%0APublic%20issue%20%E2%80%94%20omit%20private%20information.">Give pilot feedback ↗</a></footer></main>
+<footer>For research teams and educators · Monthly averages approximate execution. All returns are simulated. <button hidden id="feedback">Pilot feedback</button> <button id="print">Print report ↗</button> <a href="https://github.com/vivekiitb2708/stone-replay/issues/new?title=FX%20Lab%20pilot%20feedback&body=Task%20attempted%3A%0AExpected%3A%0AObserved%3A%0AWould%20you%20use%20this%20again%3F%0A%0APublic%20issue%20%E2%80%94%20omit%20private%20information.">Give pilot feedback ↗</a></footer></main>
 <dialog><button id="close" aria-label="Close">×</button><div id="body"></div></dialog><script type="module" src="ui.mjs"></script></html>

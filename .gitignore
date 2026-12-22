@@ -1,1 +1,2 @@
 *.sqlite*
+worker/index.js

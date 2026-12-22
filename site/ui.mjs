@@ -1,5 +1,6 @@
 import {parse,replay} from './model.mjs'
 const $=s=>document.querySelector(s), form=$('form'), f=form.elements
+const hosted=document.querySelector('meta[name=accounts]')?.content==='hosted'
 const data=parse(await (await fetch('rates.csv')).text())
 const colors=['#008568','#6452cb','#cd641f','#64798d']
 let result,items=[],name=null,server=false
@@ -84,11 +85,24 @@ $('#save').onclick=async()=>{
 }
 $('#history').onclick=()=>{
   show('<h2>Saved runs</h2><p>'+ (name?'Account history':'On this browser')+' · Latest 50</p>'+(items.length?'':'Use Save run to keep this experiment.'))
-  for(const {config:r,stamp} of items){
+  for(const {config:r,stamp,id} of items){
     const b=document.createElement('button')
     b.textContent=r.start+'–'+r.end+' · '+r.window+' mo · '+r.cost+' bps · '+new Date(stamp).toLocaleDateString()
     b.onclick=()=>{load(r);modal.close()}
-    $('#body').append(b)
+    const row=document.createElement('div')
+    row.append(b)
+    if(hosted&&name){
+      const remove=document.createElement('button')
+      remove.className='remove'
+      remove.textContent='Delete'
+      remove.onclick=async()=>{
+        if(!confirm('Delete this saved experiment?'))return
+        try{await api('remove',{id});modal.close();$('#history').click()}
+        catch(e){remove.textContent=e.message}
+      }
+      row.append(remove)
+    }
+    $('#body').append(row)
   }
 }
 $('#login').onclick=async()=>{
@@ -103,5 +117,32 @@ load(defaults)
 sync({name:null})
 if(document.querySelector('meta[name=accounts]')){
   try{await api('history');server=true}catch{$('#status').textContent='Account service unavailable'}
-  $('#login').hidden=!server
+  $('#login').hidden=hosted||!server
+  if(hosted&&server){
+    const link=$('#identity')
+    link.hidden=false
+    link.href=(name?'/signout':'/signin')+'-with-chatgpt?return_to=%2F'
+    link.textContent=name?'Sign out':'Sign in with ChatGPT'
+    $('#feedback').hidden=!name
+    if(name){
+      $('#save').textContent='Save to account ＋'
+      $('footer a').hidden=true
+    }
+  }
+}
+$('#feedback').onclick=()=>{
+  show(`<h2>How did the replay go?</h2><p>The pilot owner receives your latest response with a site-specific account ID. This replaces any previous response. Omit sensitive information.</p>
+  <form id="survey"><label>How useful was the comparison?
+  <select required name="score"><option value="">Choose a rating</option><option value="1">1 · No use</option><option>2</option><option>3</option><option>4</option><option value="5">5 · Very useful</option></select></label>
+  <label>What did you try and what would you change?<textarea required name="note" maxlength="600"></textarea></label>
+  <button>Submit private feedback</button><p role="alert"></p></form>`)
+  $('#survey').onsubmit=async e=>{
+    e.preventDefault()
+    const {score,note}=e.target.elements
+    try{
+      const res=await fetch('/api/v1/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:+score.value,note:note.value})})
+      if(!res.ok)throw Error((await res.json()).error)
+      $('#body').textContent='Thank you. Your feedback has been saved.'
+    }catch(err){$('#survey [role=alert]').textContent=err.message}
+  }
 }

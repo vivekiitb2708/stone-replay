@@ -4,6 +4,8 @@ Can a six-month timing rule outperform holding USD after conversion costs? Explo
 
 [Two-minute captioned walkthrough](site/demo.mp4) · [Research note](REPORT.md) · [Benchmark outputs](results/reference.json)
 
+[Hosted pilot and privacy details](HOSTING.md)
+
 ## Run locally
 
 Use Node.js 24. No package install, external data feed or API key is required.
@@ -32,7 +34,7 @@ flowchart TD
   B --> E[CSV and print report]
 ```
 
-## HTTP API
+## Standalone Node HTTP API
 
 The [earlier synthetic FastAPI prototype](https://github.com/vivekiitb2708/stone-replay/tree/8e1d3944e0e57773a3cfce366a344b28665f5ace) remains in Git history. This revision changes runtime and endpoints so the browser, tests and API execute one model. Existing clients need to migrate.
 
@@ -56,6 +58,6 @@ Errors return an error string. Codes include 401 for invalid login or missing se
 
 ## Pilot validation
 
-Ask a researcher or educator to reproduce the 10 and 50 bps runs without coaching, restore the first run and export the ledger. Record time, incorrect interpretations, blockers and whether they would use it again. Use the feedback link for public comments without personal data. No independent customer result is claimed.
+Ask a researcher or educator to reproduce the 10 and 50 bps runs without coaching, restore the first run and export the ledger. Record time, incorrect interpretations, blockers and whether they would use it again. Signed-in testers can submit private feedback on the hosted dashboard. No independent customer result is claimed.
 
 MIT covers software. See the research note for the separate data licence.
