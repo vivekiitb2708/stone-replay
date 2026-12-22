@@ -22,3 +22,17 @@ At month t, use only rates through t−1. Moving average holds USD if the prior 
 Annualized growth equals the final wealth ratio raised to 12 divided by the number of intervals, minus one. Drawdown measures the largest percentage decline from a running monthly peak. Run node benchmark.mjs to regenerate the table inputs and node --test test.mjs to compare with results/reference.json.
 
 Monthly averages approximate execution. Actual quotes, spreads, fill timing, liquidity, interest on both currencies, taxes and intramonth drawdowns could change results. Costs are scenario inputs without broker calibration. No live performance, trading recommendation or customer validation is implied.
+
+## v0.7 cross-market replication
+
+Same date range, six-month lookback, 10 bps per conversion. Cells show cumulative return and annualized Sharpe, measured in each local currency.
+
+| Local currency | Moving average | Momentum | Hold USD |
+|---|---:|---:|---:|
+| INR | 31.49% / 0.44 | 53.49% / 0.59 | 95.79% / 0.82 |
+| JPY | 25.07% / 0.26 | 23.33% / 0.25 | 70.80% / 0.48 |
+| CAD | 0.05% / 0.02 | 2.59% / 0.06 | 31.90% / 0.34 |
+
+The same pinned source supplies India, Japan and Canada. Join these country rows on month, retaining local units per dollar. The dataset has 312 dates and 936 rates. The INR column reproduces the original series. Each experiment uses its own local cash baseline. The three markets share USD exposure and dates, so this is a sensitivity check with correlated samples. It does not simulate a combined portfolio.
+
+Volatility is the sample standard deviation of simple monthly wealth returns multiplied by √12. Annualized Sharpe is the arithmetic mean of monthly returns divided by their sample standard deviation, multiplied by √12, with zero risk-free rate. This scaling ignores serial correlation. Near-zero deviation (at most 1e-12) gives a null Sharpe displayed as a dash. The downloadable HTML report contains all four paths even when the dashboard hides one. Use browser print to create a PDF.

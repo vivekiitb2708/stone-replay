@@ -65,7 +65,7 @@ export default {
       if(!['/api/v1/history','/api/v1/replay'].includes(path))return error(404,'Unknown route')
       let result
       try{
-        if(Object.keys(body).some(k=>!['start','end','window','cost'].includes(k)))throw Error()
+        if(Object.keys(body).some(k=>!['start','end','window','cost','currency'].includes(k)))throw Error()
         result=replay(rates,body)
       }catch{return error(422,'Invalid experiment settings')}
       if(path.endsWith('/replay'))return send(result)

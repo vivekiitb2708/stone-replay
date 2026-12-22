@@ -8,7 +8,7 @@ import {data,results} from './benchmark.mjs'
 
 test('monthly source integrity and gaps',()=>{
   const csv=readFileSync('site/rates.csv','utf8')
-  assert.equal(createHash('sha256').update(csv).digest('hex'),'272ce6930e18fd82b797de884607477f016adcd3fae6efa8d01d356fc8b12adc')
+  assert.equal(createHash('sha256').update(csv).digest('hex'),'6bb08d59c44034812153e9c7ef8380a4a1bf17bf0ec85fcf0586bbd18c66cd7b')
   assert.throws(()=>parse(csv.replace('2001-01','2002-01')))
 })
 test('three cost scenarios match published results',()=>{
@@ -64,3 +64,37 @@ async function client(t){
     return r
   }
 }
+
+import {risk} from './site/model.mjs'
+import {report} from './site/report.mjs'
+
+test('all markets reconcile with independent price ratios after two costs',()=>{
+  for(const currency of ['INR','JPY','CAD']){
+    const key=currency==='INR'?'price':currency
+    const result=replay(data,{currency,cost:50})
+    const expected=data.at(-1)[key]/data[120][key]*.995**2-1
+    assert.ok(Math.abs(result.runs[2].total-expected)<1e-12)
+    assert.equal(result.runs[3].sharpe,null)
+    assert.equal(result.runs[3].name,currency+' cash')
+  }
+  assert.equal(replay(data,{start:2011}).config.currency,'INR')
+  assert.throws(()=>replay(data,{currency:'EUR'}))
+})
+test('annualized sample deviation and zero-rate Sharpe',()=>{
+  const r=risk([100,110,110].map(level=>({level})))
+  assert.ok(Math.abs(r.volatility-Math.sqrt(.06))<1e-12)
+  assert.ok(Math.abs(r.sharpe-Math.sqrt(6))<1e-12)
+})
+test('offline report contains full chart and chosen settings',()=>{
+  const html=report(replay(data,{currency:'JPY',cost:34,window:9}))
+  assert.match(html,/USD\/JPY/)
+  assert.match(html,/9 months lookback · 34 bps/)
+  assert.equal(html.match(/<polyline/g).length,4)
+  assert.doesNotMatch(html,/<script|NaN|Infinity|>undefined</)
+})
+test('HTTP serves report and validates the selected currency',async t=>{
+  const call=await client(t)
+  await call('/report.mjs')
+  await call('replay',{currency:'EUR'},422)
+  assert.deepEqual(await (await call('replay',{currency:'CAD'})).json(),replay(data,{currency:'CAD'}))
+})

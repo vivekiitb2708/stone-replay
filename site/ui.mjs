@@ -1,3 +1,4 @@
+import {report} from './report.mjs'
 import {parse,replay} from './model.mjs'
 const $=s=>document.querySelector(s), form=$('form'), f=form.elements
 const hosted=document.querySelector('meta[name=accounts]')?.content==='hosted'
@@ -9,6 +10,7 @@ const local=()=>JSON.parse(localStorage.getItem('fx-v5')||'[]')
 const defaults={start:2010,end:2025,window:6,cost:10}
 for(let y=2003;y<=2025;y++)for(const field of [f.start,f.end])field.add(new Option(y,y))
 function load(config){
+  f.currency.value='INR'
   for(const [k,v] of Object.entries(config))f[k].value=v
   render()
 }
@@ -18,10 +20,12 @@ function render(){
   for(const o of f.end.options)o.disabled=+o.value<=+f.start.value
   $('#w').value=f.window.value+' months'
   $('#c').value=f.cost.value+' bps'
-  result=replay(data,Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,+v])))
+  result=replay(data,Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,k==='currency'?v:+v])))
+  $('#pair').textContent='USD / '+result.config.currency
+  $('#growth').textContent='Growth of 100 '+result.config.currency
   $('#period').textContent=f.start.value+' — '+f.end.value
   $('#status').textContent=''
-  $('tbody').innerHTML=result.runs.map((r,i)=>'<tr><td style="color:'+colors[i]+'">'+r.name+'</td><td>'+pct(r.total)+'</td><td>'+pct(r.cagr)+'</td><td>'+pct(r.drawdown)+'</td><td>'+r.trades+'</td></tr>').join('')
+  $('tbody').innerHTML=result.runs.map((r,i)=>'<tr><td style="color:'+colors[i]+'">'+r.name+'</td><td>'+pct(r.total)+'</td><td>'+pct(r.cagr)+'</td><td>'+pct(r.drawdown)+'</td><td>'+pct(r.volatility)+'</td><td>'+(r.sharpe?.toFixed(2)??'—')+'</td><td>'+r.trades+'</td></tr>').join('')
   draw()
 }
 function draw(){
@@ -48,7 +52,7 @@ function draw(){
   svg.innerHTML=out+'<path id="cursor" stroke="#859993" stroke-dasharray="5 4"/>'
   const inspect=j=>{
     $('#cursor').setAttribute('d','M'+x(j)+' 20v225')
-    $('#readout').textContent=visible[0].points[j].month+'   '+visible.map(r=>r.name+' ₹'+r.points[j].level.toFixed(2)).join(' · ')
+    $('#readout').textContent=visible[0].points[j].month+'   '+visible.map(r=>r.name+' '+result.config.currency+' '+r.points[j].level.toFixed(2)).join(' · ')
   }
   svg.onpointermove=e=>inspect(Math.max(0,Math.min(n,Math.round((e.offsetX/svg.clientWidth*800-55)*n/710))))
   inspect(n)
@@ -58,12 +62,12 @@ $('#reset').onclick=()=>{hidden.clear();load(defaults)}
 $('#export').onclick=()=>{
   const a=document.createElement('a')
   a.download='replay-'+Object.values(result.config).join('-')+'.csv'
-  const rows=['month,strategy,level,interval_position,start,end,window,cost_bps',...result.runs.flatMap(r=>r.points.map(p=>[p.month,r.name,p.level,p.position,...Object.values(result.config)].join(',')))]
+  const rows=['month,strategy,level,interval_position,start,end,window,cost_bps,currency',...result.runs.flatMap(r=>r.points.map(p=>[p.month,r.name,p.level,p.position,...Object.values(result.config)].join(',')))]
   a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 const modal=$('dialog'),show=html=>{$('#body').innerHTML=html;modal.showModal()}
 $('#close').onclick=()=>modal.close()
-$('#method').onclick=()=>show(`<h2>How replay works</h2><p>January starts at ₹100. Each month, the moving average rule holds USD if the previous rate exceeded its trailing average. Momentum compares that rate with the rate one lookback earlier. Otherwise both hold INR.</p><p>Each switch and final sale pays the chosen one-way cost. Hold USD pays entry and exit. Cash earns zero. Drawdown measures the largest fall from a monthly peak.</p><p>Federal Reserve H.10 via <a href="https://github.com/datasets/exchange-rates/tree/62f45786d32df405381c68cd7f317269bad4d6ac">DataHub · PDDL 1.0</a>. Monthly averages approximate fills with a one-month delay. Interest, taxes and intramonth moves are excluded.</p>`)
+$('#method').onclick=()=>show(`<h2>How replay works</h2><p>January starts at 100 units of local currency. Each month, the moving average rule holds USD if the previous rate exceeded its trailing average. Momentum compares that rate with the rate one lookback earlier. Otherwise both hold local cash.</p><p>Each switch and final sale pays the chosen one-way cost. Hold USD pays entry and exit. Cash earns zero. Drawdown measures the largest fall from a monthly peak. Volatility uses monthly sample deviation times √12. Sharpe uses mean monthly return divided by its sample deviation times √12 with zero risk-free return. A dash indicates negligible variance.</p><p>Federal Reserve H.10 via <a href="https://github.com/datasets/exchange-rates/tree/62f45786d32df405381c68cd7f317269bad4d6ac">DataHub · PDDL 1.0</a>. Monthly averages approximate fills with a one-month delay. Interest, taxes and intramonth moves are excluded.</p>`)
 $('#print').onclick=()=>print()
 function sync(state){
   name=state.name;items=name?state.items:local()
@@ -87,7 +91,7 @@ $('#history').onclick=()=>{
   show('<h2>Saved runs</h2><p>'+ (name?'Account history':'On this browser')+' · Latest 50</p>'+(items.length?'':'Use Save run to keep this experiment.'))
   for(const {config:r,stamp,id} of items){
     const b=document.createElement('button')
-    b.textContent=r.start+'–'+r.end+' · '+r.window+' mo · '+r.cost+' bps · '+new Date(stamp).toLocaleDateString()
+    b.textContent='USD/'+(r.currency||'INR')+' · '+r.start+'–'+r.end+' · '+r.window+' mo · '+r.cost+' bps · '+new Date(stamp).toLocaleDateString()
     b.onclick=()=>{load(r);modal.close()}
     const row=document.createElement('div')
     row.append(b)
@@ -145,4 +149,11 @@ $('#feedback').onclick=()=>{
       $('#body').textContent='Thank you. Your feedback has been saved.'
     }catch(err){$('#survey [role=alert]').textContent=err.message}
   }
+}
+$('#report').onclick=()=>{
+  const a=document.createElement('a')
+  a.download='StoneReplay-USD-'+Object.values(result.config).join('-')+'.html'
+  a.href=URL.createObjectURL(new Blob([report(result)],{type:'text/html;charset=utf-8'}))
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }

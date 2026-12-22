@@ -1,7 +1,10 @@
 [
   [
     {
+      "currency": "INR",
       "cost": 0,
+      "volatility": 0.04153531337232352,
+      "sharpe": 0.498642103310216,
       "name": "Moving average",
       "total": 0.37137929506093403,
       "cagr": 0.020040065978286226,
@@ -9,7 +12,10 @@
       "trades": 42
     },
     {
+      "currency": "INR",
       "cost": 0,
+      "volatility": 0.04718256522356479,
+      "sharpe": 0.6344943694911417,
       "name": "Momentum",
       "total": 0.5817046473959211,
       "cagr": 0.02922540055062095,
@@ -17,7 +23,10 @@
       "trades": 30
     },
     {
+      "currency": "INR",
       "cost": 0,
+      "volatility": 0.05358358469030886,
+      "sharpe": 0.8178863099273066,
       "name": "Hold USD",
       "total": 0.9617861874215554,
       "cagr": 0.043245433779931064,
@@ -25,7 +34,10 @@
       "trades": 2
     },
     {
+      "currency": "INR",
       "cost": 0,
+      "volatility": 0,
+      "sharpe": null,
       "name": "INR cash",
       "total": 0,
       "cagr": 0,
@@ -35,7 +47,10 @@
   ],
   [
     {
+      "currency": "INR",
       "cost": 10,
+      "volatility": 0.04143911481188773,
+      "sharpe": 0.43589724818297954,
       "name": "Moving average",
       "total": 0.3149465311461679,
       "cagr": 0.017350646900875066,
@@ -43,7 +58,10 @@
       "trades": 42
     },
     {
+      "currency": "INR",
       "cost": 10,
+      "volatility": 0.04721672789636898,
+      "sharpe": 0.5940367637505986,
       "name": "Momentum",
       "total": 0.5349351708969414,
       "cagr": 0.02728635753363262,
@@ -51,7 +69,10 @@
       "trades": 30
     },
     {
+      "currency": "INR",
       "cost": 10,
+      "volatility": 0.05356766069329369,
+      "sharpe": 0.8157583294713021,
       "name": "Hold USD",
       "total": 0.9578645768329022,
       "cagr": 0.04311428800433714,
@@ -59,7 +80,10 @@
       "trades": 2
     },
     {
+      "currency": "INR",
       "cost": 10,
+      "volatility": 0,
+      "sharpe": null,
       "name": "INR cash",
       "total": 0,
       "cagr": 0,
@@ -69,7 +93,10 @@
   ],
   [
     {
+      "currency": "INR",
       "cost": 50,
+      "volatility": 0.0415566613236253,
+      "sharpe": 0.17977759145577593,
       "name": "Moving average",
       "total": 0.11103305367699723,
       "cagr": 0.006637023029410827,
@@ -77,7 +104,10 @@
       "trades": 42
     },
     {
+      "currency": "INR",
       "cost": 50,
+      "volatility": 0.0476905909213685,
+      "sharpe": 0.42972990869513206,
       "name": "Momentum",
       "total": 0.3608736748974588,
       "cagr": 0.019547353997051653,
@@ -85,7 +115,10 @@
       "trades": 30
     },
     {
+      "currency": "INR",
       "cost": 50,
+      "volatility": 0.053527782257969975,
+      "sharpe": 0.8068745567665789,
       "name": "Hold USD",
       "total": 0.9422173702020276,
       "cagr": 0.0425885544234581,
@@ -93,8 +126,287 @@
       "trades": 2
     },
     {
+      "currency": "INR",
       "cost": 50,
+      "volatility": 0,
+      "sharpe": null,
       "name": "INR cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "currency": "JPY",
+      "cost": 0,
+      "volatility": 0.061693355352547524,
+      "sharpe": 0.2992459261770845,
+      "name": "Moving average",
+      "total": 0.301739244168,
+      "cagr": 0.016705621887925348,
+      "drawdown": 0.17916278215333603,
+      "trades": 40
+    },
+    {
+      "currency": "JPY",
+      "cost": 0,
+      "volatility": 0.06083156885264834,
+      "sharpe": 0.2778180984897118,
+      "name": "Momentum",
+      "total": 0.27089769550116904,
+      "cagr": 0.015175153016359966,
+      "drawdown": 0.1448320030967416,
+      "trades": 30
+    },
+    {
+      "currency": "JPY",
+      "cost": 0,
+      "volatility": 0.07687199166285183,
+      "sharpe": 0.47775929234129233,
+      "name": "Hold USD",
+      "total": 0.711450245935557,
+      "cagr": 0.034335974997062646,
+      "drawdown": 0.18170509527265943,
+      "trades": 2
+    },
+    {
+      "currency": "JPY",
+      "cost": 0,
+      "volatility": 0,
+      "sharpe": null,
+      "name": "JPY cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "currency": "JPY",
+      "cost": 10,
+      "volatility": 0.06169676508192289,
+      "sharpe": 0.25842623320645447,
+      "name": "Moving average",
+      "total": 0.2506722879423646,
+      "cagr": 0.014152482862816118,
+      "drawdown": 0.18489143379727857,
+      "trades": 40
+    },
+    {
+      "currency": "JPY",
+      "cost": 10,
+      "volatility": 0.06086759418749113,
+      "sharpe": 0.246674246381825,
+      "name": "Momentum",
+      "total": 0.233318479937624,
+      "cagr": 0.013262580424949544,
+      "drawdown": 0.15451472279246703,
+      "trades": 30
+    },
+    {
+      "currency": "JPY",
+      "cost": 10,
+      "volatility": 0.07688227635605531,
+      "sharpe": 0.4760655560402765,
+      "name": "Hold USD",
+      "total": 0.7080290568939329,
+      "cagr": 0.034205949224340726,
+      "drawdown": 0.1817050952726591,
+      "trades": 2
+    },
+    {
+      "currency": "JPY",
+      "cost": 10,
+      "volatility": 0,
+      "sharpe": null,
+      "name": "JPY cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "currency": "JPY",
+      "cost": 50,
+      "volatility": 0.06203436890516129,
+      "sharpe": 0.0946954416337307,
+      "name": "Moving average",
+      "total": 0.06523941582752091,
+      "cagr": 0.003978547574096325,
+      "drawdown": 0.20937253100028563,
+      "trades": 40
+    },
+    {
+      "currency": "JPY",
+      "cost": 50,
+      "volatility": 0.06129368063909986,
+      "sharpe": 0.12192381357908322,
+      "name": "Momentum",
+      "total": 0.09346028675002227,
+      "cagr": 0.005629224218194784,
+      "drawdown": 0.1942558525498873,
+      "trades": 30
+    },
+    {
+      "currency": "JPY",
+      "cost": 50,
+      "volatility": 0.07693955937734187,
+      "sharpe": 0.46919666757579886,
+      "name": "Hold USD",
+      "total": 0.6943785297323521,
+      "cagr": 0.03368470548019431,
+      "drawdown": 0.1817050952726592,
+      "trades": 2
+    },
+    {
+      "currency": "JPY",
+      "cost": 50,
+      "volatility": 0,
+      "sharpe": null,
+      "name": "JPY cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "currency": "CAD",
+      "cost": 0,
+      "volatility": 0.043157665493532386,
+      "sharpe": 0.08044791739894944,
+      "name": "Moving average",
+      "total": 0.041348151329734906,
+      "cagr": 0.0025487613084698157,
+      "drawdown": 0.20664777041332216,
+      "trades": 40
+    },
+    {
+      "currency": "CAD",
+      "cost": 0,
+      "volatility": 0.04341184607044118,
+      "sharpe": 0.10784583082998796,
+      "name": "Momentum",
+      "total": 0.06143148194337189,
+      "cagr": 0.003752685647959275,
+      "drawdown": 0.17788357382777242,
+      "trades": 34
+    },
+    {
+      "currency": "CAD",
+      "cost": 0,
+      "volatility": 0.055563696307784495,
+      "sharpe": 0.3431121529162546,
+      "name": "Hold USD",
+      "total": 0.32161333588810215,
+      "cagr": 0.017673941582534436,
+      "drawdown": 0.1466075450450448,
+      "trades": 2
+    },
+    {
+      "currency": "CAD",
+      "cost": 0,
+      "volatility": 0,
+      "sharpe": null,
+      "name": "CAD cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "currency": "CAD",
+      "cost": 10,
+      "volatility": 0.043082139549721905,
+      "sharpe": 0.022147053615651845,
+      "name": "Moving average",
+      "total": 0.00049628280241798,
+      "cagr": 0.0000311728227107011,
+      "drawdown": 0.21924664665596483,
+      "trades": 40
+    },
+    {
+      "currency": "CAD",
+      "cost": 10,
+      "volatility": 0.04354360436725032,
+      "sharpe": 0.05855809627336441,
+      "name": "Momentum",
+      "total": 0.025931971943699006,
+      "cagr": 0.0016097617374324358,
+      "drawdown": 0.18931868962848564,
+      "trades": 34
+    },
+    {
+      "currency": "CAD",
+      "cost": 10,
+      "volatility": 0.05557435015699533,
+      "sharpe": 0.34079184039620714,
+      "name": "Hold USD",
+      "total": 0.3189714308296616,
+      "cagr": 0.01754601038432435,
+      "drawdown": 0.14660754504504536,
+      "trades": 2
+    },
+    {
+      "currency": "CAD",
+      "cost": 10,
+      "volatility": 0,
+      "sharpe": null,
+      "name": "CAD cash",
+      "total": 0,
+      "cagr": 0,
+      "drawdown": 0,
+      "trades": 0
+    }
+  ],
+  [
+    {
+      "currency": "CAD",
+      "cost": 50,
+      "volatility": 0.04324485083840449,
+      "sharpe": -0.21082428973256803,
+      "name": "Moving average",
+      "total": -0.14784385477711237,
+      "cagr": -0.01000109807434435,
+      "drawdown": 0.2686159860650206,
+      "trades": 40
+    },
+    {
+      "currency": "CAD",
+      "cost": 50,
+      "volatility": 0.044490490332857395,
+      "sharpe": -0.13433792905450492,
+      "name": "Momentum",
+      "total": -0.10488937971110557,
+      "cagr": -0.006937580398402532,
+      "drawdown": 0.2475304838920548,
+      "trades": 34
+    },
+    {
+      "currency": "CAD",
+      "cost": 50,
+      "volatility": 0.05563929157203698,
+      "sharpe": 0.3313864531086025,
+      "name": "Hold USD",
+      "total": 0.30843024286261844,
+      "cagr": 0.0170331633129146,
+      "drawdown": 0.1466075450450448,
+      "trades": 2
+    },
+    {
+      "currency": "CAD",
+      "cost": 50,
+      "volatility": 0,
+      "sharpe": null,
+      "name": "CAD cash",
       "total": 0,
       "cagr": 0,
       "drawdown": 0,

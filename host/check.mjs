@@ -48,3 +48,9 @@ test('private feedback requires identity and permits corrections',async()=>{
   assert.equal(db.prepare('SELECT score FROM feedback').get().score,5)
   assert.equal((await call(path,'b')).status,404)
 })
+test('hosted replay preserves selected pair in account history',async()=>{
+  assert.equal((await call('/report.mjs')).status,200)
+  const res=await call('/api/v1/history','researcher',{currency:'JPY'})
+  assert.equal((await res.json()).items[0].config.currency,'JPY')
+  assert.equal((await call('/api/v1/replay',null,{currency:'GBP'})).status,422)
+})

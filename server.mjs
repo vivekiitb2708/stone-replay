@@ -23,7 +23,7 @@ export function create(path='lab.sqlite'){
     }
     try{
       const url=req.url
-      const assets=new Map([['/','text/html'],['/pilot.html','text/html'],['/demo.mp4','video/mp4'],['/model.mjs','text/javascript'],['/rates.csv','text/csv'],['/ui.mjs','text/javascript'],['/style.css','text/css']])
+      const assets=new Map([['/','text/html'],['/pilot.html','text/html'],['/demo.mp4','video/mp4'],['/model.mjs','text/javascript'],['/rates.csv','text/csv'],['/report.mjs','text/javascript'],['/ui.mjs','text/javascript'],['/style.css','text/css']])
       if(req.method==='GET'&&url==='/demo.mp4'){res.writeHead(200,{'Content-Type':'video/mp4'});return res.end(readFileSync(new URL('./site/demo.mp4',import.meta.url)))}
       if(req.method==='GET'&&assets.has(url))return send(200,read(url==='/'?'index.html':url.slice(1)).replace('<title>', '<meta name=accounts><title>'),assets.get(url)+'; charset=utf-8')
       const sid=req.headers.cookie?.match(/(?:^|; )sr=([a-f0-9]{64})(?:;|$)/)?.[1]||''
@@ -39,7 +39,7 @@ export function create(path='lab.sqlite'){
       const body=JSON.parse(raw)
       if(!body||Array.isArray(body)||typeof body!=='object')throw Error()
       if(url==='/api/v1/replay'||url==='/api/v1/history'){
-        if(Object.keys(body).some(k=>!['cost','start','end','window'].includes(k)))throw Error()
+        if(Object.keys(body).some(k=>!['cost','start','end','window','currency'].includes(k)))throw Error()
         const result=replay(data,body)
         if(url.endsWith('replay'))return send(200,result)
         if(!user)return send(401,{error:'Sign in first'})

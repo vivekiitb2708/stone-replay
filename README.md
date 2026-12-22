@@ -1,6 +1,6 @@
 # StoneReplay · FX Lab
 
-Can a six-month timing rule outperform holding USD after conversion costs? Explore monthly USD/INR paths, isolate strategies, save experiments and export the monthly ledger. This branch is a financial research prototype separate from the retail evaluation concept in the repository description.
+Can a six-month timing rule outperform holding USD after conversion costs? Explore USD/INR, USD/JPY and USD/CAD one pair at a time, isolate strategies, save experiments and export the monthly ledger. This branch is a financial research prototype separate from the retail evaluation concept in the repository description.
 
 [Two-minute captioned walkthrough](site/demo.mp4) · [Research note](REPORT.md) · [Benchmark outputs](results/reference.json)
 
@@ -16,7 +16,7 @@ node benchmark.mjs
 node server.mjs
 ```
 
-Open http://127.0.0.1:8000/ for the dashboard or http://127.0.0.1:8000/pilot.html for the introduction. Change cost from 10 to 50 bps, save both runs, then open History. Select a strategy in the legend to hide it. CSV includes all four strategies. Print report supports saving to PDF through the browser.
+Open http://127.0.0.1:8000/ for the dashboard or http://127.0.0.1:8000/pilot.html for the introduction. Change cost from 10 to 50 bps, save both runs, then open History. Select a strategy in the legend to hide it. CSV includes all four strategies. Download report creates an offline HTML chart and risk table. Print report supports saving to PDF through the browser.
 
 ## Deployment
 
@@ -43,8 +43,8 @@ All routes use /api/v1. Send POST bodies as JSON objects with Content-Type appli
 | Method | Path | Contract |
 |---|---|---|
 | GET | /health | Returns status ok |
-| GET | /market | Monthly month and price pairs |
-| POST | /replay | Optional integer start (2003 onward), end (later than start through 2025), window (2–24 months), cost (0–200 bps). Defaults 2010, 2025, 6, 10. Returns dataset, config and runs with summaries and monthly points |
+| GET | /market | Monthly month, price (INR), JPY and CAD fields per USD |
+| POST | /replay | Optional currency (INR by default, JPY or CAD) and integer start (2003 onward), end (later than start through 2025), window (2–24 months), cost (0–200 bps). Defaults 2010, 2025, 6, 10. Returns dataset, config and runs with summaries and monthly points |
 | POST | /register or /login | name (3–32 ASCII letters, digits or underscores), password (12–128 characters). Returns session cookie, name and items |
 | GET | /history | Latest 50 configurations and epoch millisecond timestamps for this account. Guests receive null name and empty items |
 | POST | /history | Same inputs as replay. Requires session. Returns 201 and updated history |
