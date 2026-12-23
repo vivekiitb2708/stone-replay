@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Walk-forward validation | StoneReplay</title><link rel="stylesheet" href="style.css">
+<style>
+p,summary,details{line-height:1.55}summary{cursor:pointer;font-weight:bold}input[type=file]{width:100%;font-size:12px;padding:8px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}#cards div{background:#edf6f2;border-radius:12px;padding:16px}b{display:block;font-size:26px;margin-top:8px}.table{margin:18px 0}#bars{display:flex;gap:3px;align-items:stretch;height:132px;background:linear-gradient(transparent 49%,#c7d7d1 49%,#c7d7d1 51%,transparent 51%)}#bars i{position:relative;flex:1;min-width:1px;border-radius:3px}#error{color:#9c371d}#period{font-weight:600}#risk{color:#185e50}#download{background:#096652;color:white}
+</style>
+<header><div><strong><span>◈</span> StoneReplay</strong> <small>FX LAB</small></div><nav><a href="./">Currency replay</a><a href="pilot.html">Pilot</a></nav></header>
+<main><section><div><small>RESEARCH &nbsp; / &nbsp; 08</small><h1>Walk-forward validation</h1></div><button id="download" disabled>Download results ↓</button></section>
+<p>Choose a rule using earlier prices. Measure what happens over the next year.</p>
+<div class="grid"><aside><h3>Experiment</h3>
+<label>Source<select id="market"><option value="INR">USD / INR</option><option value="JPY">USD / JPY</option><option value="CAD">USD / CAD</option><option value="local" disabled>Imported series</option></select></label>
+<label>Cost per trade <output id="costLabel">10 bps</output><input type="range" id="cost" min="0" max="200" value="10"></label>
+<label>Import monthly CSV<input type="file" id="upload" accept=".csv,text/csv"></label>
+<p>Files stay in this tab. Use 73–1,200 consecutive months, with prices in local units per USD.</p>
+<a href="example.csv" download>Download sample CSV</a>
+<p id="error" role="alert"></p></aside>
+<article><small id="period"></small><h2>Out-of-sample returns</h2><div id="cards"></div>
+<h3>Return by test period</h3><p>Green bars show gains and rust bars show losses. See exact values below.</p>
+<div id="bars" aria-hidden="true"></div><section id="axis"></section>
+<h3 style="margin-top:24px">One-year risk simulation</h3><p id="risk" aria-live="polite"></p>
+<details><summary>How the test works</summary><p>After 60 months of initial history, select the highest net return across moving average and momentum with 3, 6, 9 or 12 months of lookback. Each training window covers 36 intervals ending one month before the next test. Keep the rule for up to 12 intervals. Positions carry between periods and the final sale pays costs.</p><p>The simulation samples four three-month blocks from the adaptive strategy’s net monthly returns, 1,000 times with seed 2026. Blocks wrap at the end. It estimates sensitivity to historical return sequences. It cannot predict future losses. Monthly average fills exclude interest and taxes.</p></details></article></div>
+<div class="table"><table><caption style="padding:16px;text-align:left;font-weight:bold">Selection history</caption><thead><tr><th>Training ends</th><th>Test period</th><th>Selected rule</th><th>Lookback</th><th>36-month return</th><th>Test return</th></tr></thead><tbody></tbody></table></div>
+<footer>Historical simulation only · <a href="https://github.com/datasets/exchange-rates/tree/62f45786d32df405381c68cd7f317269bad4d6ac">Bundled H.10 data via DataHub</a> · <a href="./">Back to replay</a></footer></main><script type="module" src="validate-ui.mjs"></script></html>

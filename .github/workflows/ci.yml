@@ -1,0 +1,20 @@
+name: Replay verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check site/ui.mjs
+      - run: node --check site/validate-ui.mjs
+      - run: node --test test.mjs
+      - run: node host/build.mjs && node --test host/check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-pilot
+          path: site/
