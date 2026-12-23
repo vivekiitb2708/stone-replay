@@ -11,6 +11,7 @@ jobs:
         with:
           node-version: 24
       - run: node --check site/ui.mjs
+      - run: node --check site/validate-ui.mjs
       - run: node --test test.mjs
       - run: node host/build.mjs && node --test host/check.mjs
       - uses: actions/upload-artifact@v4

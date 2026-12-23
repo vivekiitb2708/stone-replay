@@ -61,3 +61,11 @@ Errors return an error string. Codes include 401 for invalid login or missing se
 Ask a researcher or educator to reproduce the 10 and 50 bps runs without coaching, restore the first run and export the ledger. Record time, incorrect interpretations, blockers and whether they would use it again. Signed-in testers can submit private feedback on the hosted dashboard. No independent customer result is claimed.
 
 MIT covers software. See the research note for the separate data licence.
+
+## v0.8 · Walk-forward validation
+
+Open [the validation workspace](https://stonereplay-fx-lab.briskherb128.chatgpt.site/validate.html) on the private pilot or visit /validate.html on the local server. Compare a rolling selection of eight rules with fixed momentum and holding USD. Select a market, change transaction costs and download the results as JSON. Run `node validation-benchmark.mjs` to reproduce [the published results](results/validation.json). The Node test suite checks the published values.
+
+Use [example.csv](site/example.csv) as a template. Supply an unquoted month,price header followed by 73–1,200 consecutive monthly observations in YYYY-MM format and positive decimal local-currency prices per USD, up to 100,000 bytes. The validation workspace processes files locally in the tab. Imported data does not enter account history or API requests. Retain your source CSV separately to reproduce the analysis.
+
+The free pilot includes the validation tool. Pricing on the pilot page is exploratory. No checkout or recurring billing is enabled.

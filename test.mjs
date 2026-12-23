@@ -98,3 +98,39 @@ test('HTTP serves report and validates the selected currency',async t=>{
   await call('replay',{currency:'EUR'},422)
   assert.deepEqual(await (await call('replay',{currency:'CAD'})).json(),replay(data,{currency:'CAD'}))
 })
+
+import {validate,importSeries,bootstrap} from './site/validation.mjs'
+import {runs as validationRuns} from './validation-benchmark.mjs'
+const sample=readFileSync('site/example.csv','utf8')
+test('local CSV rejects bad numbers, gaps, duplicate dates and short series',()=>{
+  assert.equal(importSeries(sample).length,312)
+  for(const bad of ['-1','0','NaN','Infinity','=SUM(1)','6,4'])assert.throws(()=>importSeries(sample.replace('43.5895',bad)))
+  for(const date of ['2000-01','2000-03','2000-13'])assert.throws(()=>importSeries(sample.replace('2000-02',date)))
+  assert.throws(()=>importSeries(sample.split('\n').slice(0,73).join('\n')))
+})
+test('future shocks cannot alter the trained choice',()=>{
+  const rows=importSeries(sample)
+  const altered=rows.map((r,i)=>i<72?r:{...r,price:r.price*2})
+  const a=validate(rows),b=validate(altered)
+  for(const key of ['rule','window','training'])assert.equal(a.folds[1][key],b.folds[1][key])
+  assert.equal(a.folds[1].trainThrough,'2005-12')
+  assert.equal(a.folds[1].from,'2006-01')
+})
+test('folds compound continuously and carry a rising position across boundaries',()=>{
+  const rows=importSeries(sample).map((r,i)=>({...r,price:100+i}))
+  const result=validate(rows)
+  assert.ok(Math.abs(result.adaptive-((411/160)*.999**2-1))<1e-12)
+  assert.equal(result.intervals,251)
+  assert.equal(result.folds.length,21)
+  assert.equal(result.folds.at(-1).to,'2025-12')
+  assert.ok(Math.abs(result.folds.reduce((p,f)=>p*(1+f.test),1)-1-result.adaptive)<1e-12)
+})
+test('seeded circular bootstrap and published selection results reproduce',()=>{
+  assert.deepEqual(bootstrap(Array(12).fill(1)),{p05:0,median:0,p95:0,loss:0})
+  const round=v=>JSON.stringify(v,(_,x)=>typeof x==='number'?+x.toFixed(9):x)
+  assert.equal(round(validationRuns),round(JSON.parse(readFileSync('results/validation.json'))))
+})
+test('local server exposes validation modules and example',async t=>{
+  const call=await client(t)
+  for(const path of ['/validate.html','/validation.mjs','/validate-ui.mjs','/example.csv'])await call(path)
+})

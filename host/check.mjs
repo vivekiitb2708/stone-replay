@@ -54,3 +54,8 @@ test('hosted replay preserves selected pair in account history',async()=>{
   assert.equal((await res.json()).items[0].config.currency,'JPY')
   assert.equal((await call('/api/v1/replay',null,{currency:'GBP'})).status,422)
 })
+test('hosted assets include validation workspace and CSV',async()=>{
+  for(const path of ['/validate.html','/validation.mjs','/validate-ui.mjs','/example.csv']){
+    assert.equal((await call(path)).status,200)
+  }
+})

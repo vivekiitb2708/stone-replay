@@ -14,7 +14,7 @@ export function report({runs,config,dataset}){
   const rows=runs.map((r,i)=>`<tr><th style="color:${colors[i]}">${r.name}</th><td>${percent(r.total)}</td><td>${percent(r.cagr)}</td><td>${percent(r.drawdown)}</td><td>${percent(r.volatility)}</td><td>${r.sharpe?.toFixed(2)??'—'}</td><td>${r.trades}</td></tr>`).join('')
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>USD/${currency} • ${start}–${end} • StoneReplay</title>
 <style>body{margin:4% auto;padding:0 4%;max-width:920px;font:16px/1.5 system-ui;color:#163a36}header{border-top:5px solid #007764;padding-top:16px;font-weight:700;color:#007764}h1{line-height:1.1;margin-bottom:8px}svg{width:100%;fill:#53716c}div{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{text-align:right;padding:10px 6px;border-bottom:1px solid #d6e3df}th:first-child{text-align:left}footer{font-size:14px;color:#435e59}a{color:inherit}@media print{body{margin:0;font-size:12px}svg{max-height:240px}div{overflow:visible}table,footer{font-size:11px}}</style>
-<header>◈ StoneReplay &nbsp; / &nbsp; FX LAB &nbsp; / &nbsp; v0.7</header>
+<header>◈ StoneReplay &nbsp; / &nbsp; FX LAB &nbsp; / &nbsp; v0.8</header>
 <h1>USD/${currency} strategy comparison</h1>
 January ${start} – December ${end} · ${window} months lookback · ${cost} bps per conversion
 <p><b>${best.name}</b> finished at ${currency} ${best.points.at(-1).level.toFixed(2)} from 100. The four paths cover ${runs[0].points.length-1} monthly intervals.</p>

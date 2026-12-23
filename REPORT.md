@@ -36,3 +36,21 @@ Same date range, six-month lookback, 10 bps per conversion. Cells show cumulativ
 The same pinned source supplies India, Japan and Canada. Join these country rows on month, retaining local units per dollar. The dataset has 312 dates and 936 rates. The INR column reproduces the original series. Each experiment uses its own local cash baseline. The three markets share USD exposure and dates, so this is a sensitivity check with correlated samples. It does not simulate a combined portfolio.
 
 Volatility is the sample standard deviation of simple monthly wealth returns multiplied by √12. Annualized Sharpe is the arithmetic mean of monthly returns divided by their sample standard deviation, multiplied by √12, with zero risk-free rate. This scaling ignores serial correlation. Near-zero deviation (at most 1e-12) gives a null Sharpe displayed as a dash. The downloadable HTML report contains all four paths even when the dashboard hides one. Use browser print to create a PDF.
+
+## v0.8 · Rolling selection and resampling
+
+The bundled series start in January 2000. After 60 months of initial history the first test runs from January 2005 to January 2006. The final partial period ends in December 2025. The table reports compounded net returns across 251 monthly intervals at 10 bps per conversion. The date range differs from the earlier fixed-window comparison.
+
+| Market | Adaptive | Fixed six-month momentum | Hold USD | Resampled one-year loss share |
+|---|---:|---:|---:|---:|
+| USD/INR | 71.69% | 70.34% | 106.02% | 34.1% |
+| USD/JPY | 43.30% | 11.18% | 50.57% | 42.6% |
+| USD/CAD | 5.43% | 3.09% | 12.41% | 51.4% |
+
+For each test beginning at mark i, score 36 monthly intervals from i−37 through i−1. Each trial begins in local cash and pays exit costs. Select the highest total net return across moving average and momentum with windows of 3, 6, 9 and 12 months. Ties favor moving average and then the shorter window within each family. Freeze the selected rule for the next 12 intervals or until the series ends. Carry the actual position across test boundaries, charge changes once and liquidate at the end. No test-period prices enter that period's parameter search.
+
+Adaptive selection improved on fixed momentum across this sample. Holding USD still finished ahead in every market. Each test period is out of sample for its selection, but the design itself has not been independently evaluated on new data.
+
+The risk simulation draws four circular three-month blocks with replacement from the adaptive strategy's realized monthly net returns. The fixed seed 2026 gives 1,000 reproducible one-year paths. The 50th, 500th and 950th sorted outcomes give the displayed percentiles. The loss share counts outcomes below zero. Resampling does not retrain the model, recreate costs at block boundaries or capture novel regimes. These shares describe the simulations and do not predict actual losses.
+
+Run `node validation-benchmark.mjs` for full-precision results and the selected parameters by period.
